@@ -79,11 +79,14 @@ const styles = {
 	link: { textDecoration: "none", color: "text.primary" }
 } satisfies Record<string, SxProps<Theme>>;
 
+/** Orders names within a heading as if their quotes and brackets were not there. Built once, since `localeCompare` with options builds one per call. */
+const nameCollator = new Intl.Collator(undefined, { ignorePunctuation: true });
+
 /**
  * The heading a search option groups under.
  *
  * @param option The option.
- * @returns Its leading letter, or `0-9`.
+ * @returns Its leading letter, `0-9`, or `#` for a name with no letter or digit.
  */
 const groupByLetter = (option: GroupedOption) => option.firstLetter;
 
@@ -253,10 +256,12 @@ export default function ArchiveNavbar({ title, navItems, searchOptions, homeLink
 		() =>
 			searchOptions
 				.map((option): GroupedOption => {
-					const firstLetter = option.name.charAt(0).toUpperCase();
+					// Leading quotes are skipped, so 'Absolute Security' Prototype files under A rather than under its own ' heading. NFD splits an
+					// accented letter from its accent, so a name starting with an accented E still files under E.
+					const firstLetter = (/[\p{L}\p{N}]/u.exec(option.name.normalize("NFD"))?.[0] ?? "#").toUpperCase();
 					return { ...option, firstLetter: /[0-9]/.test(firstLetter) ? "0-9" : firstLetter };
 				})
-				.sort((a, b) => a.firstLetter.localeCompare(b.firstLetter) || a.name.localeCompare(b.name)),
+				.sort((a, b) => a.firstLetter.localeCompare(b.firstLetter) || nameCollator.compare(a.name, b.name)),
 		[searchOptions]
 	);
 
