@@ -20,6 +20,9 @@ export interface DocumentMeta {
 /** The field on the browser's history entry that keeps the view a viewer opened with, so a reload still knows it. */
 const OPENED_HOME_FIELD = "archiveKitViewerHome";
 
+/** The site name every tab title ends with, set once by {@link setDocumentTitleSite}. Null leaves titles as the pages give them. */
+let siteName: string | null = null;
+
 /**
  * The view the viewer on this history entry opened with, as kept by {@link writeOpenedHome}.
  *
@@ -88,9 +91,20 @@ export function useViewerClose(home: string, ready = true): () => void {
 }
 
 /**
- * Name the browser tab while the page is mounted, and put the previous name back when it unmounts or the title changes.
+ * Set the site name that {@link useDocumentTitle} puts after every page title, such as `Amiya - Arknights Archive`. Call it once at startup,
+ * before the first render.
  *
- * @param title The tab title, or null or undefined while the page's data is still loading.
+ * @param name The site's full name.
+ */
+export function setDocumentTitleSite(name: string): void {
+	siteName = name;
+}
+
+/**
+ * Name the browser tab while the page is mounted, and put the previous name back when it unmounts or the title changes. The site name from
+ * {@link setDocumentTitleSite}, when one is set, follows the page's title.
+ *
+ * @param title The page's own title, or null or undefined while the page's data is still loading.
  */
 export function useDocumentTitle(title: string | null | undefined): void {
 	useEffect(() => {
@@ -98,7 +112,7 @@ export function useDocumentTitle(title: string | null | undefined): void {
 			return;
 		}
 		const previous = document.title;
-		document.title = title;
+		document.title = siteName ? `${title} - ${siteName}` : title;
 		return () => {
 			document.title = previous;
 		};

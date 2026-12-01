@@ -28,6 +28,8 @@ export interface SearchOption {
 	name: string;
 	/** The name and any aliases, each already passed through `normaliseName`, which the typed text is matched against. */
 	keys: string[];
+	/** Muted text after the name that tells same-name entries apart, such as a class (`Guard`) or an enemy code (`PB1`). Not matched against. */
+	detail?: string;
 	/** A short tag shown after the name for anything that is not the archive's main subject, such as `HOC`. */
 	tag?: string;
 }
@@ -56,6 +58,7 @@ interface GroupedOption extends SearchOption {
 const styles = {
 	root: { flexGrow: 1 },
 	homeButton: { mr: 2 },
+	optionDetail: { whiteSpace: "pre", color: "text.secondary" },
 	optionTag: { ml: 1, fontSize: "0.7rem", fontWeight: 700, color: "text.secondary" },
 	title: { flexGrow: 1 },
 	search: (theme: Theme) => ({
@@ -146,6 +149,11 @@ const renderSearchOption = (optionProps: HTMLAttributes<HTMLLIElement> & { key: 
 	return (
 		<li key={key} {...rest}>
 			<HighlightedName name={option.name} match={findNameMatch(option.name, state.inputValue)} />
+			{option.detail && (
+				<Box component="span" sx={styles.optionDetail}>
+					{` · ${option.detail}`}
+				</Box>
+			)}
 			{option.tag && (
 				<Box component="span" sx={styles.optionTag}>
 					{option.tag}
