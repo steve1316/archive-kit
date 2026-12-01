@@ -26,7 +26,10 @@ export function useViewerClose(home: string, ready = true): () => void {
 	const navigate = useNavigate();
 
 	// Captured at mount, since the viewer's picker may replace the address and drop both the pasted link's `default` key and the switch's state.
-	const [canPop] = useState(() => location.key !== "default" && (location.state as ViewerSwitchState | null)?.viaSwitch !== true);
+	// A redirect or reload on the landing entry gives it a real key, so the router's entry index is checked too. It stays 0 on that entry.
+	const [canPop] = useState(
+		() => location.key !== "default" && ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0 && (location.state as ViewerSwitchState | null)?.viaSwitch !== true
+	);
 	// The view the viewer opened with, known once its data has loaded.
 	const openedHome = useRef<string | null>(null);
 
