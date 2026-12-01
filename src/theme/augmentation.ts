@@ -21,6 +21,8 @@ declare module "@mui/material/styles" {
 		raised?: string;
 		/** Chip and star colours keyed by a unit's rarity. The app supplies it, since each game numbers its rarities its own way. */
 		rarity?: DomainColours;
+		/** The two tones of the diagonal stripes behind an animation stage. The app supplies them so the stripes sit just above its own paper. */
+		stripe?: { dark: string; light: string };
 	}
 
 	interface PaletteOptions {
@@ -28,5 +30,7 @@ declare module "@mui/material/styles" {
 		raised?: string;
 		/** See `Palette.rarity`. */
 		rarity?: DomainColours;
+		/** See `Palette.stripe`. */
+		stripe?: { dark: string; light: string };
 	}
 }

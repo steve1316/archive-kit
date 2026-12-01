@@ -70,6 +70,8 @@ export interface ArchivePaletteOptions extends PaletteOptions {
 	mode: "dark";
 	/** One step above `background.paper`, for panels that sit on top of a card. */
 	raised: string;
+	/** The two tones of the stripes behind `AnimationsCard`'s stage. Required because the stage paints with them and they have no MUI default. */
+	stripe: { dark: string; light: string };
 }
 
 /** Options for `createArchiveTheme`. */
