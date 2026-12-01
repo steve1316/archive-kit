@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { useCloseOnEscape } from "./useArtViewer.js";
@@ -12,30 +12,37 @@ export interface ViewerSwitchState {
 /**
  * Close handling for a full-page viewer, with Escape bound to it. Closing lands on the entity page showing what the reader last viewed.
  *
- * Opened from the entity page and left as it was, that page is the history entry underneath, so close goes back one step. Opened from a pasted
- * link, reached through the viewer switch, or changed by the viewer's own picker, the entry underneath is not that view. Close then replaces
- * the viewer with `home` instead.
+ * Opened from the entity page and still on the view it opened with, that page is the history entry underneath, so close goes back one step.
+ * Opened from a pasted link, reached through the viewer switch, or moved by the viewer's own picker, the entry underneath is not that view.
+ * Close then replaces the viewer with `home` instead. The view counts as moved once `home` differs from its first value after `ready`, so it
+ * works whether the picker keeps its choice in the address or in state.
  *
  * @param home The entity page path, with the query that shows what the viewer has open now.
+ * @param ready False while `home` is still a placeholder because the viewer's data is loading. Closing before then counts as unmoved.
  * @returns The close handler.
  */
-export function useViewerClose(home: string): () => void {
+export function useViewerClose(home: string, ready = true): () => void {
 	const location = useLocation();
 	const navigate = useNavigate();
 
-	// Captured at mount, since the viewer's picker replaces the address and would drop both the pasted link's `default` key and the switch's state.
-	const [opened] = useState(() => ({
-		canPop: location.key !== "default" && (location.state as ViewerSwitchState | null)?.viaSwitch !== true,
-		search: location.search
-	}));
+	// Captured at mount, since the viewer's picker may replace the address and drop both the pasted link's `default` key and the switch's state.
+	const [canPop] = useState(() => location.key !== "default" && (location.state as ViewerSwitchState | null)?.viaSwitch !== true);
+	// The view the viewer opened with, known once its data has loaded.
+	const openedHome = useRef<string | null>(null);
+
+	useEffect(() => {
+		if (ready && openedHome.current === null) {
+			openedHome.current = home;
+		}
+	}, [ready, home]);
 
 	const close = useCallback(() => {
-		if (opened.canPop && location.search === opened.search) {
+		if (canPop && (openedHome.current === null || openedHome.current === home)) {
 			void navigate(-1);
 			return;
 		}
 		void navigate(home, { replace: true });
-	}, [opened, location.search, navigate, home]);
+	}, [canPop, navigate, home]);
 
 	useCloseOnEscape(close);
 
