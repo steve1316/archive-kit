@@ -44,12 +44,12 @@ export default function ViewerSwitch({ views, value, ariaLabel }: ViewerSwitchPr
 	// A click on the selected button passes null, so only a real switch navigates.
 	const handleChange = useCallback(
 		(_event: MouseEvent<HTMLElement>, next: string | null) => {
-			const to = views.find((view) => view.value === next && view.value !== value)?.to;
+			const to = views.find((view) => view.value === next)?.to;
 			if (to) {
 				void navigate(to, { replace: true, state: { viaSwitch: true } satisfies ViewerSwitchState });
 			}
 		},
-		[navigate, views, value]
+		[navigate, views]
 	);
 
 	if (!views.some((view) => view.value !== value && view.to !== null)) {
