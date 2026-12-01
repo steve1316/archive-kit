@@ -115,6 +115,7 @@ export { isControlTarget, isTextTarget, useStoryKeys } from "./hooks/useStoryKey
 export type { StoryKeys } from "./hooks/useStoryKeys.js";
 export { useStorySettings } from "./hooks/useStorySettings.js";
 export type { StorySettingRange, StorySettings, StorySettingsState } from "./hooks/useStorySettings.js";
-export { useDocumentTitle, useViewerClose } from "./hooks/useViewer.js";
+export { useDocumentMeta, useDocumentTitle, useViewerClose } from "./hooks/useViewer.js";
+export type { DocumentMeta } from "./hooks/useViewer.js";
 export { useZoomPan } from "./hooks/useZoomPan.js";
 export type { UseZoomPanOptions, UseZoomPanResult, ZoomPanTransform } from "./hooks/useZoomPan.js";

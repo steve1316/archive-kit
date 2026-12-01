@@ -9,6 +9,14 @@ export interface ViewerSwitchState {
 	viaSwitch?: boolean;
 }
 
+/** What {@link useDocumentMeta} writes into the document head. */
+export interface DocumentMeta {
+	/** The tab title, or null or undefined while the page's data is still loading. */
+	title?: string | null;
+	/** The meta description, or null or undefined while the page's data is still loading. */
+	description?: string | null;
+}
+
 /** The field on the browser's history entry that keeps the view a viewer opened with, so a reload still knows it. */
 const OPENED_HOME_FIELD = "archiveKitViewerHome";
 
@@ -95,4 +103,33 @@ export function useDocumentTitle(title: string | null | undefined): void {
 			document.title = previous;
 		};
 	}, [title]);
+}
+
+/**
+ * Set the tab title and the meta description while the page is mounted, and put both back when it unmounts or they change.
+ * The description needs a `<meta name="description">` tag in the site's index.html. Without one it is skipped.
+ *
+ * @param meta The tab title and the description to show.
+ */
+export function useDocumentMeta(meta: DocumentMeta): void {
+	const { title, description } = meta;
+	useDocumentTitle(title);
+	useEffect(() => {
+		if (!description) {
+			return;
+		}
+		const tag = document.querySelector('meta[name="description"]');
+		if (!tag) {
+			return;
+		}
+		const previous = tag.getAttribute("content");
+		tag.setAttribute("content", description);
+		return () => {
+			if (previous === null) {
+				tag.removeAttribute("content");
+			} else {
+				tag.setAttribute("content", previous);
+			}
+		};
+	}, [description]);
 }
