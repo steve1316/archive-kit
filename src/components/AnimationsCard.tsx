@@ -32,6 +32,9 @@ const HEADING_SX: SxProps<Theme> = { mb: 1.5, flex: "none" };
 /** A button row: full width, buttons sharing the width evenly, and an 8px gap under it. */
 const ROW_SX: SxProps<Theme> = { flex: "none", width: "100%", mb: 1, "& .MuiToggleButton-root": { flex: 1 } };
 
+/** A compact row: as wide as its buttons and centred, for a secondary choice under a full-width row, such as a facing. */
+const COMPACT_ROW_SX: SxProps<Theme> = { flex: "none", alignSelf: "center", mb: 1 };
+
 /** The lazy wrapper around the stage. A flex column that takes the card's remaining height from md up, so the stage inside still fills it. */
 const LAZY_SX: SxProps<Theme> = { flex: { md: 1 }, display: "flex", flexDirection: "column", minHeight: 0 };
 
@@ -85,6 +88,8 @@ export interface AnimationsCardRow<V extends string | number = string | number> 
 	value: V;
 	/** The buttons, left to right. */
 	options: readonly AnimationsCardOption<V>[];
+	/** Draws the row only as wide as its buttons, centred, instead of full width. For a secondary choice under a full-width row. */
+	compact?: boolean;
 	/**
 	 * Called with the newly pressed button's value. Method syntax on purpose, so a row typed for its own values still fits in a list of rows.
 	 *
@@ -112,13 +117,13 @@ export interface AnimationsCardProps {
 // Components
 
 /**
- * One exclusive, full-width button row in the Animations card's style. The card draws its `rows` with it, and a site uses it directly for a row
- * under the stage, so that row looks the same as the ones above. Pressing the already pressed button does nothing.
+ * One exclusive button row in the Animations card's style, full width unless `compact`. The card draws its `rows` with it, and a site uses it
+ * directly for a row under the stage, so that row looks the same as the ones above. Pressing the already pressed button does nothing.
  *
  * @param props The row.
  * @returns The row.
  */
-export function AnimationsToggleRow<V extends string | number>({ ariaLabel, value, options, onChange }: AnimationsCardRow<V>) {
+export function AnimationsToggleRow<V extends string | number>({ ariaLabel, value, options, compact = false, onChange }: AnimationsCardRow<V>) {
 	/**
 	 * Forwards a press, ignoring the null MUI sends when the pressed button is pressed again.
 	 *
@@ -132,7 +137,7 @@ export function AnimationsToggleRow<V extends string | number>({ ariaLabel, valu
 	};
 
 	return (
-		<ToggleButtonGroup value={value} exclusive fullWidth size="small" onChange={handleChange} aria-label={ariaLabel} sx={ROW_SX}>
+		<ToggleButtonGroup value={value} exclusive fullWidth={!compact} size="small" onChange={handleChange} aria-label={ariaLabel} sx={compact ? COMPACT_ROW_SX : ROW_SX}>
 			{options.map((option) => (
 				<ToggleButton key={option.value} value={option.value} disabled={option.disabled}>
 					{option.label}
