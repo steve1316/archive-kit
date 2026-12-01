@@ -12,7 +12,7 @@ import "./theme/augmentation.js";
 // //////////////////////////////////////////////////////////////////////////////////////////////////
 // Components
 
-export { default as AnimationsCard, ANIMATION_STAGE_SX, AnimationsToggleRow } from "./components/AnimationsCard.js";
+export { default as AnimationsCard, ANIMATION_STAGE_SX, ANIMATIONS_COLUMN_WIDTH, AnimationsToggleRow } from "./components/AnimationsCard.js";
 export type { AnimationsCardOption, AnimationsCardProps, AnimationsCardRow } from "./components/AnimationsCard.js";
 export { default as AnimationStage } from "./components/AnimationStage.js";
 export type { AnimationStageProps, StageEntry, StageMessageKind, StageRuntime } from "./components/AnimationStage.js";

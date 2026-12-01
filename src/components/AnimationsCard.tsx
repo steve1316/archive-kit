@@ -13,6 +13,12 @@ import LazySection from "./LazySection.js";
 /** The tight corner radius of the stage, matching the hero art the card sits beside. */
 const TIGHT_RADIUS = "3px";
 
+/**
+ * The width of the column the card takes beside a detail page's hero, in px: 330 from md and 426 from lg. Both sites build their first row from
+ * it, so the card and its stage are the same size on either site. Below md the card stacks and fills its row instead.
+ */
+export const ANIMATIONS_COLUMN_WIDTH = { md: 330, lg: 426 } as const;
+
 /** The shortest the stage gets from md up, where it otherwise takes whatever height the card has left. */
 const STAGE_MIN_HEIGHT = 240;
 
