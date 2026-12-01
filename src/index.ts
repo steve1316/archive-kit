@@ -34,6 +34,8 @@ export { default as LoadError } from "./components/LoadError.js";
 export { default as MobileStoryReader } from "./components/MobileStoryReader.js";
 export type { MobileStoryReaderProps, StoryChoice, StoryControl, StoryCurrentLine, StoryLine } from "./components/MobileStoryReader.js";
 export { default as PageBackdrop } from "./components/PageBackdrop.js";
+export { default as QuoteLine } from "./components/QuoteLine.js";
+export type { QuoteLineProps } from "./components/QuoteLine.js";
 export { default as RankBar } from "./components/RankBar.js";
 export { default as SelectableText } from "./components/SelectableText.js";
 export { default as SkinBackdrop } from "./components/SkinBackdrop.js";
@@ -51,6 +53,8 @@ export type { StorySettingsCardProps } from "./components/StorySettingsCard.js";
 export { default as StorySettingsPanel } from "./components/StorySettingsPanel.js";
 export type { StorySettingsPanelProps } from "./components/StorySettingsPanel.js";
 export { default as StorySkipIcon } from "./components/StorySkipIcon.js";
+export { default as ViewerSwitch } from "./components/ViewerSwitch.js";
+export type { ViewerSwitchProps, ViewerSwitchView } from "./components/ViewerSwitch.js";
 
 // `FilterRows` ships three named parts rather than a default, since a filter panel composes them.
 export { ChipRow, ChipRowDivider, RarityChipRow } from "./components/FilterRows.js";
@@ -111,5 +115,6 @@ export { isControlTarget, isTextTarget, useStoryKeys } from "./hooks/useStoryKey
 export type { StoryKeys } from "./hooks/useStoryKeys.js";
 export { useStorySettings } from "./hooks/useStorySettings.js";
 export type { StorySettingRange, StorySettings, StorySettingsState } from "./hooks/useStorySettings.js";
+export { useDocumentTitle, useViewerClose } from "./hooks/useViewer.js";
 export { useZoomPan } from "./hooks/useZoomPan.js";
 export type { UseZoomPanOptions, UseZoomPanResult, ZoomPanTransform } from "./hooks/useZoomPan.js";
