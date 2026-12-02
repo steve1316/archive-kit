@@ -91,8 +91,8 @@ export function useViewerClose(home: string, ready = true): () => void {
 }
 
 /**
- * Set the site name that {@link useDocumentTitle} puts after every page title, such as `Amiya - Arknights Archive`. Call it once at startup,
- * before the first render.
+ * Set the site name that {@link useDocumentTitle} puts after every page title, such as `Index - My Archive`.
+ * Call it once at startup, before the first render.
  *
  * @param name The site's full name.
  */
